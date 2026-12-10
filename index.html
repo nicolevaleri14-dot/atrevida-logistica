@@ -31,7 +31,8 @@ header{flex-wrap:wrap;gap:12px}.top-nav{display:flex;gap:10px;flex-wrap:wrap;mar
 <script>
 document.getElementById('yr').textContent=new Date().getFullYear();
 const map=L.map('map').setView([-17.3935,-66.1570],13);
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);\nsetTimeout(()=>map.invalidateSize(),250);window.addEventListener('resize',()=>map.invalidateSize());
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
+setTimeout(()=>map.invalidateSize(),250);window.addEventListener('resize',()=>map.invalidateSize());
 let mode='pickup', pickupPoint=null, dropPoint=null, pickupMarker=null, dropMarker=null;
 const note=document.getElementById('mapNote');
 function markerFor(point,kind){
