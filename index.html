@@ -79,7 +79,41 @@ function gps(kind){
 }
 document.getElementById('pickupGps').addEventListener('click',()=>gps('pickup'));
 document.getElementById('dropGps').addEventListener('click',()=>gps('drop'));
-document.getElementById('driverForm').addEventListener('submit',e=>{e.preventDefault();const v=id=>document.getElementById(id).value.trim();const msg=`Hola, Atrevida Logística. Quiero inscribirme como conductor.\n\nNombre: ${v('driverName')}\nCelular: ${v('driverPhone')}\nCI: ${v('driverCi')}\nLicencia: ${v('driverLicense')}\nMotocicleta: ${v('driverMoto')}\nPlaca: ${v('driverPlate')}\n\nQuedo atento a los requisitos y pasos de registro.`;window.open('https://wa.me/59177493001?text='+encodeURIComponent(msg),'_blank');});
+document.getElementById('driverForm').addEventListener('submit',e=>{
+e.preventDefault();
+
+const v=id=>document.getElementById(id).value.trim();
+
+const msg=`Hola, Atrevida Logística. Quiero inscribirme como conductor.
+
+Nombre: ${v('driverName')}
+Celular: ${v('driverPhone')}
+CI: ${v('driverCi')}
+Licencia: ${v('driverLicense')}
+Motocicleta: ${v('driverMoto')}
+Placa: ${v('driverPlate')}
+
+Quedo atento a los requisitos y pasos de registro.`;
+
+const data=new URLSearchParams({
+nombre:v('driverName'),
+ci:v('driverCi'),
+celular:v('driverPhone'),
+licencia:v('driverLicense'),
+moto:v('driverMoto'),
+placa:v('driverPlate'),
+website:''
+});
+
+fetch('https://script.google.com/macros/s/AKfycbztKJH9u0NYJR4i4fOHM4hEy1aEsVHjCbL4dzu_hIOc8n69pO4WJYU3xNXGiylXFyZ/exec',{
+method:'POST',
+mode:'no-cors',
+headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},
+body:data.toString()
+});
+
+window.open('https://wa.me/59177493001?text='+encodeURIComponent(msg),'_blank');
+});
 document.getElementById('f').addEventListener('submit',e=>{
  e.preventDefault();const v=id=>document.getElementById(id).value.trim();
  const coord=p=>p?`${p[0].toFixed(6)}, ${p[1].toFixed(6)}`:'No marcado en mapa';
